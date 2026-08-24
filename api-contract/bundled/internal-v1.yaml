@@ -1,0 +1,49 @@
+openapi: 3.1.0
+info:
+  title: WeChat Shop Internal API
+  version: 1.0.0
+  description: 仅供探针和受信任内部调用使用。
+servers:
+  - url: /internal
+security: []
+paths:
+  /health/liveness:
+    get:
+      operationId: getLiveness
+      summary: 进程存活探针
+      responses:
+        '200':
+          description: 应用进程存活
+          content:
+            application/vnd.spring-boot.actuator.v3+json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+  /health/readiness:
+    get:
+      operationId: getReadiness
+      summary: 流量承接探针
+      responses:
+        '200':
+          description: 应用可承接流量
+          content:
+            application/vnd.spring-boot.actuator.v3+json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+        '503':
+          description: 关键依赖尚未就绪
+          content:
+            application/vnd.spring-boot.actuator.v3+json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          examples:
+            - UP

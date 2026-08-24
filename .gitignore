@@ -20,6 +20,9 @@ dist/
 coverage/
 .npm/
 .pnpm-store/
+.taro/
+.temp/
+*.tsbuildinfo
 
 # Local environment files
 .env

@@ -1,0 +1,105 @@
+openapi: 3.1.0
+info:
+  title: WeChat Shop Admin API
+  version: 1.0.0
+  description: 商城管理台 API 合同。业务端点将在对应模块实现时加入。
+servers:
+  - url: /api/admin/v1
+security:
+  - adminCookie: []
+  - csrfToken: []
+paths: {}
+components:
+  securitySchemes:
+    adminCookie:
+      type: apiKey
+      in: cookie
+      name: WECHAT_SHOP_ADMIN_SESSION
+    csrfToken:
+      type: apiKey
+      in: header
+      name: X-CSRF-TOKEN
+  schemas:
+    ApiResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - data
+        - requestId
+      properties:
+        data: {}
+        requestId:
+          type: string
+          minLength: 16
+          maxLength: 64
+    ApiProblem:
+      type: object
+      additionalProperties: true
+      required:
+        - type
+        - title
+        - status
+        - code
+        - requestId
+        - retryable
+        - errors
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        instance:
+          type: string
+        code:
+          type: string
+        requestId:
+          type: string
+        retryable:
+          type: boolean
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldError'
+    FieldError:
+      type: object
+      additionalProperties: false
+      required:
+        - field
+        - code
+        - message
+      properties:
+        field:
+          type: string
+        code:
+          type: string
+        message:
+          type: string
+    PageData:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - total
+        - page
+        - pageSize
+      properties:
+        items:
+          type: array
+          items: {}
+        total:
+          type: integer
+          format: int64
+          minimum: 0
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1

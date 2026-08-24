@@ -1,0 +1,18 @@
+.card {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dce7e0;
+  box-shadow: 0 20px 60px rgb(25 42 33 / 7%);
+  text-align: center;
+}
+
+.icon {
+  color: #16794b;
+  font-size: 38px;
+}
+
+.title {
+  margin: 0 !important;
+  color: #17251d !important;
+}

@@ -1,0 +1,11 @@
+.git
+.github
+.idea
+.agentbridge
+node_modules
+**/node_modules
+**/dist
+**/target
+**/coverage
+.env
+*.log

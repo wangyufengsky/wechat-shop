@@ -1,0 +1,13 @@
+{
+  "appid": "touristappid",
+  "projectname": "wechat-shop-miniprogram",
+  "description": "微信商城小程序工程骨架",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "dist/",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true
+  }
+}

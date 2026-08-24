@@ -1,0 +1,33 @@
+.shell {
+  min-height: 100vh;
+  background: #f5f7f6;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  border-bottom: 1px solid #dce7e0;
+  background: rgb(255 255 255 / 92%);
+}
+
+.brandIcon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 9px;
+  color: #fff;
+  background: #16794b;
+}
+
+.brand {
+  color: #17251d !important;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.content {
+  width: min(1120px, calc(100% - 48px));
+  margin: 48px auto;
+}

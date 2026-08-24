@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info:
+  title: WeChat Shop Admin API
+  version: 1.0.0
+  description: 商城管理台 API 合同。业务端点将在对应模块实现时加入。
+servers:
+  - url: /api/admin/v1
+security:
+  - adminCookie: []
+  - csrfToken: []
+paths: {}
+components:
+  securitySchemes:
+    adminCookie:
+      type: apiKey
+      in: cookie
+      name: WECHAT_SHOP_ADMIN_SESSION
+    csrfToken:
+      type: apiKey
+      in: header
+      name: X-CSRF-TOKEN
+  schemas:
+    ApiResponse:
+      $ref: ./errors.yaml#/components/schemas/ApiResponse
+    ApiProblem:
+      $ref: ./errors.yaml#/components/schemas/ApiProblem
+    FieldError:
+      $ref: ./errors.yaml#/components/schemas/FieldError
+    PageData:
+      $ref: ./errors.yaml#/components/schemas/PageData

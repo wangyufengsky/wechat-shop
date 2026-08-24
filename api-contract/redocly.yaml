@@ -1,0 +1,23 @@
+extends:
+  - minimal
+
+apis:
+  app@v1:
+    root: ./app-v1.yaml
+  admin@v1:
+    root: ./admin-v1.yaml
+  callback@v1:
+    root: ./callback-v1.yaml
+  internal@v1:
+    root: ./internal-v1.yaml
+  errors@v1:
+    root: ./errors.yaml
+
+rules:
+  no-unresolved-refs: error
+  no-ambiguous-paths: error
+  operation-operationId: error
+  security-defined: error
+  # Empty phase-one contracts and the shared type document intentionally expose no operations.
+  no-empty-servers: off
+  no-unused-components: off

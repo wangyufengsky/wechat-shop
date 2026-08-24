@@ -1,0 +1,25 @@
+openapi: 3.1.0
+info:
+  title: WeChat Shop App API
+  version: 1.0.0
+  description: 微信小程序端 API 合同。业务端点将在对应模块实现时加入。
+servers:
+  - url: /api/app/v1
+security:
+  - appBearer: []
+paths: {}
+components:
+  securitySchemes:
+    appBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+  schemas:
+    ApiResponse:
+      $ref: ./errors.yaml#/components/schemas/ApiResponse
+    ApiProblem:
+      $ref: ./errors.yaml#/components/schemas/ApiProblem
+    FieldError:
+      $ref: ./errors.yaml#/components/schemas/FieldError
+    PageData:
+      $ref: ./errors.yaml#/components/schemas/PageData

@@ -1,0 +1,9 @@
+openapi: 3.1.0
+info:
+  title: WeChat Shop Callback API
+  version: 1.0.0
+  description: 外部回调合同；不生成前端客户端。
+servers:
+  - url: /api/callback/v1
+security: []
+paths: {}

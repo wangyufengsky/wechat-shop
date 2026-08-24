@@ -1,0 +1,29 @@
+{
+  "name": "wechat-shop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "微信小程序商城模块化单体工程",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=24 <25",
+    "pnpm": ">=10 <11"
+  },
+  "scripts": {
+    "dev:backend": "cd backend && ./mvnw spring-boot:run",
+    "dev:miniprogram": "pnpm --filter @wechat-shop/miniprogram dev",
+    "dev:admin": "pnpm --filter @wechat-shop/admin-web dev",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build",
+    "api:lint": "redocly lint --config api-contract/redocly.yaml",
+    "api:bundle": "./scripts/bundle-api.sh",
+    "api:generate": "openapi-ts -f api-contract/openapi-ts.app.config.ts && openapi-ts -f api-contract/openapi-ts.admin.config.ts",
+    "api:breaking": "./scripts/check-api-breaking.sh",
+    "verify": "./scripts/verify.sh"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@redocly/cli": "2.47.0"
+  }
+}

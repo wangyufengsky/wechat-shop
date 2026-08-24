@@ -1,0 +1,8 @@
+packages:
+  - admin-web
+  - miniprogram
+  - api-contract/generated/*
+
+onlyBuiltDependencies:
+  - '@tarojs/binding'
+  - esbuild
